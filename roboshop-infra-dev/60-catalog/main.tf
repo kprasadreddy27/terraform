@@ -144,9 +144,11 @@ resource "aws_autoscaling_group" "catalogue" {
         Name = "${local.common_name}-catalogue"
       }
     )
-    key                 = tag.key
-    value               = tag.value
-    propagate_at_launch = true
+    content {
+      key                 = tag.key
+      value               = tag.value
+      propagate_at_launch = true
+    }
   }
 
   timeouts {
